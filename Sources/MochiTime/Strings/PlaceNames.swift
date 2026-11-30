@@ -1,0 +1,73 @@
+/// City names in Chinese, Korean, Japanese and Thai, by the catalog's city name. Vietnamese and English come from `PlaceText`.
+enum PlaceNames {
+    /// [zh, ko, ja, th]
+    static let cities: [String: [String]] = [
+        "Honolulu": ["檀香山", "호놀룰루", "ホノルル", "โฮโนลูลู"],
+        "Los Angeles": ["洛杉矶", "로스앤젤레스", "ロサンゼルス", "ลอสแอนเจลิส"],
+        "Mexico City": ["墨西哥城", "멕시코시티", "メキシコシティ", "เม็กซิโกซิตี"],
+        "New York": ["纽约", "뉴욕", "ニューヨーク", "นิวยอร์ก"],
+        "Toronto": ["多伦多", "토론토", "トロント", "โทรอนโต"],
+        "Rio de Janeiro": ["里约热内卢", "리우데자네이루", "リオデジャネイロ", "รีโอเดจาเนโร"],
+        "London": ["伦敦", "런던", "ロンドン", "ลอนดอน"],
+        "Paris": ["巴黎", "파리", "パリ", "ปารีส"],
+        "Rome": ["罗马", "로마", "ローマ", "โรม"],
+        "Cairo": ["开罗", "카이로", "カイロ", "ไคโร"],
+        "Istanbul": ["伊斯坦布尔", "이스탄불", "イスタンブール", "อิสตันบูล"],
+        "Dubai": ["迪拜", "두바이", "ドバイ", "ดูไบ"],
+        "New Delhi": ["新德里", "뉴델리", "ニューデリー", "นิวเดลี"],
+        "Kathmandu": ["加德满都", "카트만두", "カトマンズ", "กาฐมาณฑุ"],
+        "Hà Nội": ["河内", "하노이", "ハノイ", "ฮานอย"],
+        "Singapore": ["新加坡", "싱가포르", "シンガポール", "สิงคโปร์"],
+        "Hong Kong": ["香港", "홍콩", "香港", "ฮ่องกง"],
+        "Tokyo": ["东京", "도쿄", "東京", "โตเกียว"],
+        "Sydney": ["悉尼", "시드니", "シドニー", "ซิดนีย์"],
+        "Auckland": ["奥克兰", "오클랜드", "オークランド", "โอ๊คแลนด์"],
+        "Seoul": ["首尔", "서울", "ソウル", "โซล"],
+        "Berlin": ["柏林", "베를린", "ベルリン", "เบอร์ลิน"],
+        "Toulouse": ["图卢兹", "툴루즈", "トゥールーズ", "ตูลูส"],
+        "Torino": ["都灵", "토리노", "トリノ", "ตูริน"],
+        "Townsville": ["汤斯维尔", "타운즈빌", "タウンズビル", "ทาวน์สวิลล์"],
+        "Bangkok": ["曼谷", "방콕", "バンコク", "กรุงเทพฯ"],
+        "Jakarta": ["雅加达", "자카르타", "ジャカルタ", "จาการ์ตา"],
+        "Manila": ["马尼拉", "마닐라", "マニラ", "มะนิลา"],
+        "Kuala Lumpur": ["吉隆坡", "쿠알라룸푸르", "クアラルンプール", "กัวลาลัมเปอร์"],
+        "Thượng Hải": ["上海", "상하이", "上海", "เซี่ยงไฮ้"],
+        "Bắc Kinh": ["北京", "베이징", "北京", "ปักกิ่ง"],
+        "Đài Bắc": ["台北", "타이베이", "台北", "ไทเป"],
+        "TP. Hồ Chí Minh": ["胡志明市", "호찌민", "ホーチミン", "โฮจิมินห์"],
+        "Đà Nẵng": ["岘港", "다낭", "ダナン", "ดานัง"],
+        "Moscow": ["莫斯科", "모스크바", "モスクワ", "มอสโก"],
+        "Madrid": ["马德里", "마드리드", "マドリード", "มาดริด"],
+        "Amsterdam": ["阿姆斯特丹", "암스테르담", "アムステルダム", "อัมสเตอร์ดัม"],
+        "Vienna": ["维也纳", "빈", "ウィーン", "เวียนนา"],
+        "Lisbon": ["里斯本", "리스본", "リスボン", "ลิสบอน"],
+        "Johannesburg": ["约翰内斯堡", "요하네스버그", "ヨハネスブルグ", "โจฮันเนสเบิร์ก"],
+        "Nairobi": ["内罗毕", "나이로비", "ナイロビ", "ไนโรบี"],
+        "Chicago": ["芝加哥", "시카고", "シカゴ", "ชิคาโก"],
+        "San Francisco": ["旧金山", "샌프란시스코", "サンフランシスコ", "ซานฟรานซิสโก"],
+        "Vancouver": ["温哥华", "밴쿠버", "バンクーバー", "แวนคูเวอร์"],
+        "Buenos Aires": ["布宜诺斯艾利斯", "부에노스아이레스", "ブエノスアイレス", "บัวโนสไอเรส"],
+        "Bogotá": ["波哥大", "보고타", "ボゴタ", "โบโกตา"],
+        "Melbourne": ["墨尔本", "멜버른", "メルボルン", "เมลเบิร์น"],
+        "Perth": ["珀斯", "퍼스", "パース", "เพิร์ธ"],
+        "Karachi": ["卡拉奇", "카라치", "カラチ", "การาจี"],
+        "Dhaka": ["达卡", "다카", "ダッカ", "ธากา"],
+        "Phnom Penh": ["金边", "프놈펜", "プノンペン", "พนมเปญ"],
+        "Vientiane": ["万象", "비엔티안", "ビエンチャン", "เวียงจันทน์"],
+        "Osaka": ["大阪", "오사카", "大阪", "โอซากะ"],
+    ]
+
+    /// Country names (as the catalog writes them) to ISO region codes; the system supplies the names in each language.
+    static let regions: [String: String] = [
+        "Mỹ": "US", "Anh": "GB", "Pháp": "FR", "Ý": "IT", "Ai Cập": "EG", "Thổ Nhĩ Kỳ": "TR", "Ấn Độ": "IN",
+        "Việt Nam": "VN", "Hồng Kông": "HK", "Nhật Bản": "JP", "Úc": "AU", "Hàn Quốc": "KR", "Đức": "DE",
+        "Thái Lan": "TH", "Trung Quốc": "CN", "Đài Loan": "TW", "Nga": "RU", "Tây Ban Nha": "ES", "Hà Lan": "NL",
+        "Áo": "AT", "Bồ Đào Nha": "PT", "Nam Phi": "ZA", "Campuchia": "KH", "Lào": "LA",
+        "Mexico": "MX", "Canada": "CA", "Brazil": "BR", "UAE": "AE", "Nepal": "NP", "Singapore": "SG",
+        "New Zealand": "NZ", "Indonesia": "ID", "Philippines": "PH", "Malaysia": "MY", "Kenya": "KE",
+        "Argentina": "AR", "Colombia": "CO", "Pakistan": "PK", "Bangladesh": "BD",
+    ]
+
+    /// Countries that have no region code, by [zh, ko, ja, th].
+    static let otherCountries: [String: [String]] = ["Hawaii": ["夏威夷", "하와이", "ハワイ", "ฮาวาย"]]
+}
