@@ -122,7 +122,7 @@ struct DeleteConfirmCard: View {
                 choiceButton(secondaryLabel, .keep, action: cancel)
             }
             .padding(.top, 20)
-            hints.padding(.top, 14)
+            KeyHints(theme: theme, escHint: escHint).padding(.top, 14)
         }
         .padding(.horizontal, 32).padding(.vertical, 26)
         .frame(width: 384)   // a little wider than the quit card: "esc  không xóa" must fit on one line
@@ -159,8 +159,14 @@ struct DeleteConfirmCard: View {
         .buttonStyle(PressScaleStyle(enabled: !reduceMotion))
         .accessibilityAddTraits(on ? .isSelected : [])
     }
+}
 
-    private var hints: some View {
+/// "← →  chọn · ↵  xác nhận · esc  …" under the quit and delete questions, with the keys drawn as small caps.
+struct KeyHints: View {
+    let theme: TabTheme
+    let escHint: String
+
+    var body: some View {
         HStack(spacing: 10) {
             hint(["←", "→"], tr("chọn", "select"))
             dot

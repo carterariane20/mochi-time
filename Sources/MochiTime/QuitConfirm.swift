@@ -32,7 +32,7 @@ struct QuitConfirmView: View {
                 choiceButton(tr("Không thoát", "Stay"), choice: .stay, isSelected: selection == .stay, primary: selection == nil ? true : nil, action: cancel)
             }
             .padding(.top, selection == nil ? 14 : 20)
-            if selection != nil { hints.padding(.top, 14) }
+            if selection != nil { KeyHints(theme: theme, escHint: tr("ở lại", "stay")).padding(.top, 14) }
         }
         .padding(.horizontal, 32).padding(.vertical, 26)
         .frame(width: 360)
@@ -68,27 +68,6 @@ struct QuitConfirmView: View {
         .accessibilityAddTraits(!old && isSelected ? .isSelected : [])
     }
 
-    /// "← →  chọn · ↵  xác nhận · esc  ở lại", with the keys drawn as small caps.
-    private var hints: some View {
-        HStack(spacing: 10) {
-            hint(["←", "→"], tr("chọn", "select"))
-            dot
-            hint(["↵"], tr("xác nhận", "confirm"))
-            dot
-            hint(["esc"], tr("ở lại", "stay"))
-        }
-    }
-    private var dot: some View { Text("·").font(MochiFont.nunito(12, 800)).foregroundStyle(theme.text.opacity(0.5)) }
-    private func hint(_ keys: [String], _ label: String) -> some View {
-        HStack(spacing: 4) {
-            ForEach(keys, id: \.self) { k in
-                Text(k).font(MochiFont.nunito(11, 800)).foregroundStyle(theme.head)
-                    .padding(.horizontal, 6).padding(.vertical, 2)
-                    .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(theme.text.opacity(0.12)))
-            }
-            Text(label).font(MochiFont.nunito(12, 700)).foregroundStyle(theme.text.opacity(0.85)).lineLimit(1).fixedSize()
-        }
-    }
 }
 
 /// The panel's content: follows the model so arrow keys and hover redraw the selection.
