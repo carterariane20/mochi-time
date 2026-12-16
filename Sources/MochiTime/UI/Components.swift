@@ -106,6 +106,36 @@ struct MochiCard: View {
     }
 }
 
+/// The "Add new" pill under an empty tab's picture.
+struct AddNewButton: View {
+    let theme: TabTheme
+    let action: () -> Void
+    var body: some View {
+        Button(action: action) {
+            Text(tr("Thêm mới", "Add new")).font(MochiFont.nunito(16, 800)).foregroundStyle(theme.bg)
+                .padding(.horizontal, 26).padding(.vertical, 12)
+                .background(Capsule().fill(theme.text))
+        }
+        .buttonStyle(.plain)
+    }
+}
+
+/// The "Edit" button at the top right of a detail: opens Edit / Delete.
+struct EditMenu: View {
+    let name: String
+    let theme: TabTheme
+    let edit: () -> Void
+    let delete: () -> Void
+    var body: some View {
+        Menu {
+            Button(tr("Sửa", "Edit"), action: edit)
+            Divider()
+            Button(tr("Xóa {0}", "Delete {0}", name), role: .destructive, action: delete)
+        } label: { NavButtonLabel(title: tr("Sửa", "Edit"), theme: theme) }
+            .menuStyle(.button).buttonStyle(.plain).menuIndicator(.hidden).fixedSize()
+    }
+}
+
 // MARK: - Drag to reorder
 
 extension Array where Element: Identifiable {

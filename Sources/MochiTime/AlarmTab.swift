@@ -146,12 +146,7 @@ struct AlarmDetail: View {
             HStack {
                 Text(item.title).font(MochiFont.display(28)).foregroundStyle(theme.head).lineLimit(1)
                 Spacer()
-                Menu {
-                    Button(tr("Sửa", "Edit"), action: onEdit)
-                    Divider()
-                    Button(tr("Xóa {0}", "Delete {0}", item.name), role: .destructive, action: onDelete)
-                } label: { NavButtonLabel(title: tr("Sửa", "Edit"), theme: theme) }
-                    .menuStyle(.button).buttonStyle(.plain).menuIndicator(.hidden).fixedSize()
+                EditMenu(name: item.name, theme: theme, edit: onEdit, delete: onDelete)
             }
             .padding(.bottom, 8)
             .overlay(alignment: .bottom) { Rectangle().fill(theme.text.opacity(0.28)).frame(height: 1.5) }
@@ -233,14 +228,7 @@ struct EmptyAlarms: View {
             AlarmScene().frame(maxWidth: 420)
             Text(tr("Chưa có báo thức nào", "No alarms yet")).font(MochiFont.display(26)).foregroundStyle(theme.text)
             Text(tr("Đặt báo thức để không bỏ lỡ việc quan trọng", "Set an alarm so you never miss what matters")).font(MochiFont.body(15, 700)).foregroundStyle(theme.text.opacity(0.8))
-            Button(action: add) {
-                Text(tr("Thêm mới", "Add new")).font(MochiFont.body(16))
-                    .foregroundStyle(theme.bg)
-                    .padding(.horizontal, 26).padding(.vertical, 12)
-                    .background(Capsule().fill(theme.text))
-            }
-            .buttonStyle(.plain)
-            .padding(.top, 8)
+            AddNewButton(theme: theme, action: add).padding(.top, 8)
             Spacer()
         }
         .frame(maxWidth: .infinity)

@@ -61,15 +61,11 @@ struct TimerTab: View {
 
     /// Right-click menu of a card; a finished timer can be run again ("Báo lại").
     private func cardMenu(_ item: TimerItem) -> [RightClickMenu.Item] {
-        var items: [RightClickMenu.Item] = []
-        if item.state == .done {
-            items.append(.init(title: tr("Báo lại", "Run again")) { store.snoozeAgain(item.id) })
-            items.append(.separator)
-        }
-        items.append(.init(title: tr("Sửa", "Edit")) { editing = item })
-        items.append(.separator)
-        items.append(.init(title: tr("Xóa {0}", "Delete {0}", item.name)) { requestDelete(store.deleteRequest(item)) })
-        return items
+        let runAgain: [RightClickMenu.Item] = item.state == .done
+            ? [.init(title: tr("Báo lại", "Run again")) { store.snoozeAgain(item.id) }, .separator] : []
+        return runAgain + [.init(title: tr("Sửa", "Edit")) { editing = item },
+                           .separator,
+                           .init(title: tr("Xóa {0}", "Delete {0}", item.name)) { requestDelete(store.deleteRequest(item)) }]
     }
 
     // MARK: Detail / multi
@@ -122,12 +118,7 @@ struct TimerDetail: View {
             HStack {
                 Text(item.title).font(MochiFont.display(28)).foregroundStyle(theme.head).lineLimit(1)
                 Spacer()
-                Menu {
-                    Button(tr("Sửa", "Edit"), action: onEdit)
-                    Divider()
-                    Button(tr("Xóa {0}", "Delete {0}", item.name), role: .destructive, action: onDelete)
-                } label: { NavButtonLabel(title: tr("Sửa", "Edit"), theme: theme) }
-                    .menuStyle(.button).buttonStyle(.plain).menuIndicator(.hidden).fixedSize()
+                EditMenu(name: item.name, theme: theme, edit: onEdit, delete: onDelete)
             }
             .padding(.bottom, 8)
             .overlay(alignment: .bottom) { Rectangle().fill(theme.text.opacity(0.28)).frame(height: 1.5) }
@@ -320,14 +311,7 @@ struct EmptyTimers: View {
             MochiTea().frame(maxWidth: 420)
             Text(tr("Chưa có hẹn giờ nào", "No timers yet")).font(MochiFont.display(26)).foregroundStyle(theme.head)
             Text(tr("Đặt hẹn giờ cho việc bạn đang làm", "Set a timer for what you are doing")).font(MochiFont.body(15, 700)).foregroundStyle(theme.text)
-            Button(action: add) {
-                Text(tr("Thêm mới", "Add new")).font(MochiFont.body(16))
-                    .foregroundStyle(theme.bg)
-                    .padding(.horizontal, 26).padding(.vertical, 12)
-                    .background(Capsule().fill(theme.text))
-            }
-            .buttonStyle(.plain)
-            .padding(.top, 8)
+            AddNewButton(theme: theme, action: add).padding(.top, 8)
             Spacer()
         }
         .frame(maxWidth: .infinity)

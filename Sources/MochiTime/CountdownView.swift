@@ -118,12 +118,7 @@ struct EventDetail: View {
             HStack(spacing: 10) {
                 Text("\(event.icon) \(event.name)").font(MochiFont.baloo(28)).foregroundStyle(theme.head)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                Menu {
-                    Button(tr("Sửa", "Edit"), action: edit)
-                    Divider()
-                    Button(tr("Xóa {0}", "Delete {0}", event.name), role: .destructive, action: delete)
-                } label: { NavButtonLabel(title: tr("Sửa", "Edit"), theme: theme) }
-                    .menuStyle(.button).buttonStyle(.plain).menuIndicator(.hidden).fixedSize()
+                EditMenu(name: event.name, theme: theme, edit: edit, delete: delete)
             }
             .padding(.bottom, 8)
             .overlay(alignment: .bottom) { Rectangle().fill(theme.text.opacity(0.28)).frame(height: 1.5) }
@@ -203,12 +198,7 @@ struct EmptyCountdown: View {
             CountScene(dot: "#F6B3B8").frame(maxWidth: 420)
             Text(tr("Chưa có sự kiện nào", "No events yet")).font(MochiFont.baloo(26)).foregroundStyle(theme.head)
             Text(tr("Thêm sự kiện để đếm ngược đến ngày quan trọng", "Add an event to count down to a special day")).font(MochiFont.nunito(15, 700)).foregroundStyle(theme.text.opacity(0.8))
-            Button(action: add) {
-                Text(tr("Thêm mới", "Add new")).font(MochiFont.nunito(16, 800)).foregroundStyle(theme.bg)
-                    .padding(.horizontal, 26).padding(.vertical, 12)
-                    .background(Capsule().fill(theme.text))
-            }
-            .buttonStyle(.plain).padding(.top, 12)
+            AddNewButton(theme: theme, action: add).padding(.top, 12)
             Spacer()
         }
     }

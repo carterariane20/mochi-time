@@ -225,12 +225,7 @@ struct EmptyWorld: View {
             WorldScene().frame(maxWidth: 420)
             Text(tr("Chưa có thành phố nào", "No cities yet")).font(MochiFont.baloo(26)).foregroundStyle(theme.text)
             Text(tr("Thêm thành phố để xem giờ ở nơi khác", "Add a city to see the time elsewhere")).font(MochiFont.nunito(15, 700)).foregroundStyle(theme.text.opacity(0.8))
-            Button(action: add) {
-                Text(tr("Thêm mới", "Add new")).font(MochiFont.nunito(16, 800)).foregroundStyle(theme.bg)
-                    .padding(.horizontal, 26).padding(.vertical, 12)
-                    .background(Capsule().fill(theme.text))
-            }
-            .buttonStyle(.plain).padding(.top, 12)
+            AddNewButton(theme: theme, action: add).padding(.top, 12)
             Spacer()
         }
     }
