@@ -34,7 +34,7 @@ enum UpdateError: Error { case badResponse, badChecksum, unzipFailed, notWritabl
 
 /// Checks `latest.json`, downloads the zip, verifies its sha256 and swaps the running .app once the app quits.
 enum Updater {
-    static let feedURL = URL(string: "https://raw.githubusercontent.com/carterariane20/mochi-time-releases/main/latest.json")!
+    static let feedURL = URL(string: "https://raw.githubusercontent.com/carterariane20/mochi-time/main/latest.json")!
 
     static var currentVersion: String { Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0" }
     static var currentBuild: Int { Int(Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "") ?? 0 }

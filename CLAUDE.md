@@ -16,20 +16,21 @@
 - `design-preview/`: ảnh đối chiếu thiết kế. `build/` và `.build/` là sản phẩm build, không sửa tay.
 - `scripts/` (build, release), `tools/` (sinh icon, âm thanh, SVG).
 
-## Phát hành (repo public chỉ chứa bản build)
-- Mã nguồn ở repo public **`carterariane20/mochi-time`** (từ 30/11/2026). Repo public **`carterariane20/mochi-time-releases`** (thư mục `~/mochi-time-releases`) chỉ chứa: `README.md` song ngữ, `latest.json`, `RELEASE_NOTES.md`, `TERMS.md`, `PRIVACY.md`, `screenshots/` và file `.dmg` trong GitHub Releases.
+## Phát hành
+- Một repo public duy nhất **`carterariane20/mochi-time`**: mã nguồn + `README.md` song ngữ, `latest.json`, `RELEASE_NOTES.md`, `TERMS.md`, `PRIVACY.md`, `screenshots/`; file `.dmg` nằm trong GitHub Releases của repo này. (Trước 16/12/2026 bản build ở repo riêng `mochi-time-releases`, đã gộp vào đây và xóa repo đó; v1.0.0–1.2.0 được chép lại sang Releases của repo này, tag trỏ vào commit mã nguồn 1.2.0.)
 - Đóng gói là **`.dmg`** (app + lối tắt Applications), tạo bằng `hdiutil`, không cần công cụ ngoài.
-- `scripts/release.sh <phiên bản> ["vi" "en" "zh" "ko" "ja" "th"]` (ghi chú một dòng, vừa dòng phụ của About; biến `RELEASE_BODY` là nội dung trang release): tăng số bản dựng, build, tạo DMG, `gh release create`, ghi `latest.json` (url + sha256 của DMG), commit và push repo releases. `--build-only` chỉ build DMG ra `build/`, không đăng gì. Script không xử lý release đã tồn tại: muốn thay file phải dùng `gh release upload`/`delete-asset` thủ công.
+- `scripts/release.sh <phiên bản> ["vi" "en" "zh" "ko" "ja" "th"]` (ghi chú một dòng, vừa dòng phụ của About; biến `RELEASE_BODY` là nội dung trang release): tăng số bản dựng, build, tạo DMG trong `build/`, `gh release create`, ghi `latest.json` (url + sha256 của DMG), commit `latest.json` + `Info.plist.in` và push (chạy trên `main`). `--build-only` chỉ build DMG ra `build/`, không đăng gì. Script không xử lý release đã tồn tại: muốn thay file phải dùng `gh release upload`/`delete-asset` thủ công.
 - README hướng dẫn cài: kéo app vào Applications, rồi gõ `xattr -cr ` và kéo thả file app vào Terminal (hoặc Open Anyway / chuột phải → Mở). Repo không để file zip/dmg ở thư mục gốc, bản tải chỉ nằm trong Releases.
-- Commit trong repo releases dùng email ẩn `carterariane20@users.noreply.github.com`. **Không bao giờ lộ email thật** trong repo hay tài liệu; liên hệ chỉ qua trang Issues.
-- Đã phát hành 1.0.0, 1.1.0 (thêm tiếng Anh), 1.2.0 (thêm Trung giản thể, Hàn, Nhật, Thái; build 3, 30/10/2026). README và `RELEASE_NOTES.md` của repo releases sửa tay rồi commit riêng sau khi chạy `release.sh`.
+- Commit dùng email ẩn `carterariane20@users.noreply.github.com`. **Không bao giờ lộ email thật** trong repo hay tài liệu; liên hệ chỉ qua trang Issues.
+- Đã phát hành 1.0.0, 1.1.0 (thêm tiếng Anh), 1.2.0 (thêm Trung giản thể, Hàn, Nhật, Thái; build 3, 30/10/2026). README và `RELEASE_NOTES.md` sửa tay rồi commit riêng sau khi chạy `release.sh`.
 - Bản 1.0.0 đã phát hành. Từng có file zip, đã thay bằng DMG (không tăng phiên bản). App 1.0.0 cài từ zip cũ không tự cập nhật được từ DMG, phải cài đè một lần.
 
 ## Cập nhật tự động
-- `Updater.swift` đọc `https://raw.githubusercontent.com/carterariane20/mochi-time-releases/main/latest.json`, so sánh phiên bản, tải DMG (hoặc zip), kiểm tra sha256, chép app ra thư mục tạm, rồi một script `sh` thay `.app` sau khi app thoát.
+- `Updater.swift` đọc `https://raw.githubusercontent.com/carterariane20/mochi-time/main/latest.json`, so sánh phiên bản, tải DMG (hoặc zip), kiểm tra sha256, chép app ra thư mục tạm, rồi một script `sh` thay `.app` sau khi app thoát.
 - Bật "Tự động cập nhật": kiểm tra khi mở app, tối đa 1 lần mỗi **48 giờ**, tải sẵn và cài khi người dùng thoát app (không ngắt báo thức đang chạy). Tắt: chỉ báo có bản mới, bấm "Cập nhật" thì thoát và mở lại.
 - Ba chữ Ghi chú phát hành / Điều khoản / Quyền riêng tư trong About mở file tương ứng trên GitHub.
 - Chưa thử cập nhật thật (chưa có bản mới hơn 1.0.0). Thử bằng cách phát hành 1.0.1 hoặc sửa `latest.json`.
+- App 1.0.0–1.2.0 đọc `latest.json` ở repo `mochi-time-releases` (đã xóa) nên **không tự cập nhật** được nữa; người dùng các bản này phải tải tay bản mới. Từ bản build sau ngày gộp repo mới đọc ở `mochi-time`.
 
 ## Ngôn ngữ (6: Việt, Anh, Trung giản thể, Hàn, Nhật, Thái)
 - `L10n.swift`: `AppLanguage` (`vi, en, zh, ko, ja, th`), `Lang.shared` (`@Observable`, lưu key `"language"`; chưa chọn thì theo ngôn ngữ hệ thống, `zh-Hant`/TW/HK rơi về English) và `tr("bản Việt", "English", args…)`. View đọc `tr` trong `body` nên đổi ngôn ngữ là vẽ lại ngay, không cần khởi động lại. Chọn ngôn ngữ chỉ ở About (lưới 3×2, chữ xanh đậm).
@@ -46,6 +47,6 @@
 ## Quyết định và lưu ý
 - App ký ad-hoc, **chưa notarize** (không có Apple Developer ID): chấp nhận. Hướng dẫn mở lần đầu: macOS 15+ vào Privacy & Security → Open Anyway; macOS 14 chuột phải → Mở; hoặc `xattr -dr com.apple.quarantine`. Máy dev là macOS 15.8.
 - Mã nguồn, tranh, font, âm thanh đều công khai trên GitHub (quyết định 30/11/2026).
-- Dựng lại môi trường: `gh auth login`, `gh auth setup-git`, `gh repo clone carterariane20/mochi-time`; muốn phát hành thì clone thêm repo releases đúng đường dẫn `~/mochi-time-releases` (`release.sh` dùng đường dẫn này). Commit bằng email `carterariane20@users.noreply.github.com`.
+- Dựng lại môi trường: `gh auth login`, `gh auth setup-git`, `gh repo clone carterariane20/mochi-time`. Commit bằng email `carterariane20@users.noreply.github.com`.
 - Văn bản (README, ghi chú, điều khoản, quyền riêng tư) luôn viết song ngữ Việt–Anh. Điều khoản và quyền riêng tư là bản nháp, không phải tư vấn pháp lý.
 - App không thu thập dữ liệu; chỉ gọi mạng để kiểm tra/tải cập nhật từ GitHub. Nếu thêm tính năng dùng mạng, phải sửa `PRIVACY.md`.

@@ -213,7 +213,7 @@ struct AboutView: View {
                      (tr("Điều khoản", "Terms"), "TERMS.md"),
                      (tr("Quyền riêng tư", "Privacy"), "PRIVACY.md")], id: \.1) { title, file in
                 Button {
-                    if let url = URL(string: "https://github.com/carterariane20/mochi-time-releases/blob/main/\(file)") { NSWorkspace.shared.open(url) }
+                    if let url = URL(string: "https://github.com/carterariane20/mochi-time/blob/main/\(file)") { NSWorkspace.shared.open(url) }
                 } label: {
                     Text(title).font(MochiFont.nunito(10.5, 800)).foregroundStyle(Self.deep).lineLimit(1).fixedSize()
                 }
