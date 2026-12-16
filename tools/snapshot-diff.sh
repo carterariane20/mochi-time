@@ -6,7 +6,7 @@ BASE="$1"; HEAD="$2"; OUT="$3"
 mkdir -p "$OUT"
 shot() {   # shot <app> <name> VAR=value...
   local app="$1" name="$2"; shift 2
-  env "$@" MOCHI_LANG=vi timeout 60 "$app/Contents/MacOS/MochiTime" >/dev/null 2>&1 || echo "  $name: exit $?"
+  env "$@" MOCHI_LANG=vi perl -e 'alarm 60; exec @ARGV' "$app/Contents/MacOS/MochiTime" >/dev/null 2>&1 || echo "  $name: exit $?"
 }
 for side in base head; do
   app=$([ $side = base ] && echo "$BASE" || echo "$HEAD")
