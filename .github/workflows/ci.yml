@@ -19,3 +19,16 @@ jobs:
           BIN="$(swift build -c release -Xswiftc -DDEV --show-bin-path)/MochiTime"
           "$BIN" --selftest | tee selftest.log
           echo "PASS: $(grep -c '^PASS ' selftest.log)  FAIL: $(grep -c '^FAIL ' selftest.log || true)"
+      - name: Snapshot diff against the pre-refactor source
+        shell: bash
+        run: |
+          python3 -m pip install --quiet --break-system-packages pillow || python3 -m pip install --quiet pillow
+          scripts/build.sh --dev && mv "build/Mochi Time.app" /tmp/head.app
+          git worktree add -q /tmp/base 6636b05
+          (cd /tmp/base && scripts/build.sh --dev && mv "build/Mochi Time.app" /tmp/base.app)
+          tools/snapshot-diff.sh /tmp/base.app /tmp/head.app /tmp/shots
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: snapshots
+          path: /tmp/shots
