@@ -1,0 +1,20 @@
+name: CI
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Translation tables
+        run: python3 tools/check-strings.py
+      - name: Release build
+        run: swift build -c release
+      - name: Dev build
+        run: swift build -c release -Xswiftc -DDEV
+      - name: Self-tests
+        run: |
+          BIN="$(swift build -c release -Xswiftc -DDEV --show-bin-path)/MochiTime"
+          "$BIN" --selftest | tee selftest.log
+          echo "PASS: $(grep -c '^PASS ' selftest.log)  FAIL: $(grep -c '^FAIL ' selftest.log || true)"
