@@ -4,7 +4,7 @@
 
 ## Build
 - `scripts/build.sh` build bản phát hành, ra `build/Mochi Time.app` (ký ad-hoc, strip symbol). `--open` để mở sau khi build.
-- `scripts/build.sh --dev` thêm self-test (`--selftest`), hook chụp ảnh (`MOCHI_SNAPSHOT`, `MOCHI_TAB`, xem `DevSnapshot.swift`) và Gallery. Bản thường bỏ qua mọi biến `MOCHI_*`.
+- `scripts/build.sh --dev` thêm self-test (`--selftest`), hook chụp ảnh (`MOCHI_SNAPSHOT`, `MOCHI_TAB`, xem `DevSnapshot.swift`). Bản thường bỏ qua mọi biến `MOCHI_*`.
 - `swift build -c release` để kiểm tra biên dịch nhanh (có cảnh báo `NSEvent Sendable`, bình thường, Swift language mode v5).
 - Tạo lại icon: `tools/make-icon.sh` (cần app đã build). Nhạc chuông: `python3 tools/make-ringtones.py`. Tranh SVG từ thiết kế: `tools/extract-poses.py` (cần file thiết kế `Logo.dc.html`, không có trong repo; SVG đã sinh sẵn trong `Resources/Svg`).
 

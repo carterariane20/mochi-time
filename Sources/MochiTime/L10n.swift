@@ -67,7 +67,6 @@ final class Lang {
         MochiFont.setLanguage(current)
     }
 
-    var isVi: Bool { current == .vi }
     var locale: Locale { current.locale }
     /// Between the parts of "2 hr 5 min": Chinese and Japanese write them together.
     var joiner: String { (current == .zh || current == .ja) ? "" : " " }

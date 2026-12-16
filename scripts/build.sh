@@ -1,6 +1,6 @@
 #!/bin/bash
 # Build MochiTime.app with SwiftPM (no Xcode). Usage: scripts/build.sh [--open] [--dev]
-# --dev adds the self-tests (--selftest), snapshot hooks and the gallery; the default build ships none of them.
+# --dev adds the self-tests (--selftest) and the snapshot hooks; the default build ships none of them.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 APP="build/Mochi Time.app"
