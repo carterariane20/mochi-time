@@ -38,13 +38,7 @@ enum DevSnapshot {
             DispatchQueue.main.async {
                 MainActor.assumeIsolated {
                     try? FileManager.default.createDirectory(atPath: dir, withIntermediateDirectories: true)
-                    @MainActor func save<V: View>(_ v: V, _ name: String) {
-                        let r = ImageRenderer(content: v)
-                        r.scale = 2
-                        if let tiff = r.nsImage?.tiffRepresentation, let rep = NSBitmapImageRep(data: tiff) {
-                            try? rep.representation(using: .png, properties: [:])?.write(to: URL(fileURLWithPath: dir + "/" + name))
-                        }
-                    }
+                    @MainActor func save<V: View>(_ v: V, _ name: String) { writePNG(v, to: dir + "/" + name) }
                     let bg = Color(white: 0.3)
                     save(QuitConfirmView(count: 3, selection: .quit).padding(48).background(bg), "quit-dialog-thoat.png")
                     save(QuitConfirmView(count: 3, selection: .stay).padding(48).background(bg), "quit-dialog-khong-thoat.png")
@@ -67,11 +61,7 @@ enum DevSnapshot {
         if let path = env["MOCHI_QUIT_SNAPSHOT"] {
             DispatchQueue.main.async {
                 MainActor.assumeIsolated {
-                    let r = ImageRenderer(content: QuitConfirmView(count: 3).padding(48).background(Color(white: 0.3)))
-                    r.scale = 2
-                    if let tiff = r.nsImage?.tiffRepresentation, let rep = NSBitmapImageRep(data: tiff) {
-                        try? rep.representation(using: .png, properties: [:])?.write(to: URL(fileURLWithPath: path))
-                    }
+                    writePNG(QuitConfirmView(count: 3).padding(48).background(Color(white: 0.3)), to: path)
                     exit(0)
                 }
             }
@@ -81,11 +71,7 @@ enum DevSnapshot {
         if let path = env["MOCHI_ABOUT_SNAPSHOT"] {
             DispatchQueue.main.async {
                 MainActor.assumeIsolated {
-                    let r = ImageRenderer(content: AboutView(model: AboutModel()).clipShape(RoundedRectangle(cornerRadius: 30, style: .continuous)))
-                    r.scale = 2
-                    if let tiff = r.nsImage?.tiffRepresentation, let rep = NSBitmapImageRep(data: tiff) {
-                        try? rep.representation(using: .png, properties: [:])?.write(to: URL(fileURLWithPath: path))
-                    }
+                    writePNG(AboutView(model: AboutModel()).clipShape(RoundedRectangle(cornerRadius: 30, style: .continuous)), to: path)
                     exit(0)
                 }
             }
@@ -104,6 +90,15 @@ enum DevSnapshot {
                 try? rep.representation(using: .png, properties: [:])?.write(to: URL(fileURLWithPath: path))
                 exit(0)
             }
+        }
+    }
+
+    /// Renders `view` at 2× into a PNG file.
+    @MainActor private static func writePNG<V: View>(_ view: V, to path: String) {
+        let r = ImageRenderer(content: view)
+        r.scale = 2
+        if let tiff = r.nsImage?.tiffRepresentation, let rep = NSBitmapImageRep(data: tiff) {
+            try? rep.representation(using: .png, properties: [:])?.write(to: URL(fileURLWithPath: path))
         }
     }
 }
